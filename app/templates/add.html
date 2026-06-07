@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Add Mission{% endblock %}
+{% block content %}
+<h3>Add Mission</h3>
+<form method="POST">
+  <div class="form-group">
+    <label for="name">Mission Name</label>
+    <input name="name" id="name" class="form-control" />
+  </div>
+  <div class="form-group">
+    <label for="agency">Agency</label>
+    <input name="agency" id="agency" class="form-control" />
+  </div>
+  <div class="form-group">
+    <label for="status">Status</label>
+    <input name="status" id="status" class="form-control" />
+  </div>
+  <div class="form-group">
+    <label for="objective">Objective</label>
+    <input name="objective" id="objective" class="form-control" />
+  </div>
+  <button class="btn btn-primary">Add</button>
+</form>
+{% endblock %}

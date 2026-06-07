@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}{{ celestial.name }}{% endblock %}
+{% block content %}
+
+<section class="container my-5">
+  <div class="row">
+    <div class="col-md-8" data-aos="fade-up">
+      <div class="card bg-dark text-white">
+        <div class="card-body">
+          <h1 class="card-title">
+            <i class="fas fa-star"></i> {{ celestial.name }}
+          </h1>
+          <hr>
+          {% if celestial.celestial_distance %}
+            <p class="card-text"><strong>Distance from Earth:</strong> {{ celestial.celestial_distance | int }} km</p>
+          {% endif %}
+          <p class="card-text"><strong>Description:</strong></p>
+          <p>{{ celestial.detailed_description }}</p>
+          {% if celestial.wikipedia_link %}
+            <a href="{{ celestial.wikipedia_link }}" target="_blank" class="btn btn-outline-light">
+              <i class="fas fa-external-link-alt"></i> Learn More on Wikipedia
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4" data-aos="fade-left">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Quick Info</h5>
+          <p class="card-text">
+            <strong>Type:</strong> Celestial Body<br>
+            <strong>ID:</strong> {{ celestial.id }}<br>
+            <strong>Observations:</strong> {{ spacecraft | length }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if spacecraft %}
+    <h2 class="mt-5" data-aos="fade-up">Spacecraft Observing This Body</h2>
+    <div class="row">
+      {% for craft in spacecraft %}
+        <div class="col-md-4 mb-4" data-aos="fade-up">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">{{ craft.name }}</h5>
+              <p class="card-text">
+                <strong>Type:</strong> {{ craft.type }}<br>
+                {% if craft.launch_date %}
+                  <strong>Launched:</strong> {{ craft.launch_date }}
+                {% endif %}
+              </p>
+              {% if craft.mission %}
+                <a href="/missions" class="btn btn-primary btn-sm">View Mission</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Space Agency Database. Advancing space exploration through data.</p>
+  </div>
+</footer>
+
+{% endblock %}

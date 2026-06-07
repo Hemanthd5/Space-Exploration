@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Celestial Bodies{% endblock %}
+{% block content %}
+
+<section class="container my-5">
+  <h1 data-aos="fade-up">Celestial Explorer</h1>
+  <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Discover celestial bodies observed by our spacecraft</p>
+</section>
+
+<section class="container mb-5">
+  <div class="row">
+    {% for celestial in celestials %}
+      <div class="col-md-4 mb-4" data-aos="fade-up">
+        <div class="card mission-card h-100">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="fas fa-globe"></i> {{ celestial.name }}
+            </h5>
+            {% if celestial.celestial_distance %}
+              <p class="card-text">
+                <strong>Distance:</strong> {{ celestial.celestial_distance | int }} km
+              </p>
+            {% endif %}
+            <p class="card-text small">{{ celestial.detailed_description[:100] }}...</p>
+            <a href="/celestial/{{ celestial.id }}" class="btn btn-primary btn-sm">View Details</a>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="col-12"><p>No celestial bodies found</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Space Agency Database. Advancing space exploration through data.</p>
+  </div>
+</footer>
+
+{% endblock %}

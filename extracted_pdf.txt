@@ -1,0 +1,263 @@
+SpaceAgencyDatabase……………………………………………………………….……………
+1.1ProblemStatement:
+SpaceAgencyDatabaseisacomprehensivedigitalrepositorydesignedtobrowsethemissionsofspaceagenciesworldwide.Thisdatabaseisaplatformthataggregatesinformationrelatedtospacemissions,spacecraft,astronautrecordsandmore.
+SpaceAgencyDatabaseshouldhave:● Atabletostorethedataofuserswhowanttobrowse.● Agenciesthatconductspacemissions.● Listofmissions.● Spacecraft/Satelliteusedinthemissionifany.● DetailsofCelestialbodiesobservedbytheSpacecraft/Satellite.● Staffinvolvedinthesemissions.
+Tablesandrelationsaresetupkeepingtheseinmind.Thespecificationhasbeennormalizedupto2NFtoeliminatealltheanomaliesthatmayarise.
+1.2Componentsof DatabaseDesign:
+Thesedefinitionswillhelpyouinbetterunderstandingoftheproject.
+AnEntityisanythingintheenterprisethatistoberepresentedinourdatabase.Anentitycanbeaplace,person,object,eventoraconcept,whichstoresdatainthedatabase.Thecharacteristicsofentitiesmusthaveanattribute,andauniquekey.Everyentityismadeupofsome'attributes'whichrepresentthatentity.
+AnAttributeisasingle-valuedpropertyofeitheranentity-typeorarelationshiptype.
+PrimaryKey-isacolumnorgroupofcolumnsinatablethatuniquelyidentifieseveryrowinthattable.Thesearerepresentedinunderlinedform.
+ForeignKey-isacolumnthatcreatesarelationshipbetweentwotables.ThepurposeofForeignkeysistomaintaindataintegrityandallownavigationbetweentwodifferentinstancesofanentity.Itisrepresentedbyan‘*’markattheendoftheattribute.
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………1
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………HerewerepresentthedatabasemanagementsystemforaSpaceAgency.Theentitiesandtheirrespectiveattributesrequiredareasfollows:
+1.User● User_ID(number)● Email(varchar)● Name(varchar)● Password(varchar)
+2.Agency● Agency_ID(number)● Name(varchar)
+3.Mission● Mission_ID(number)● Name(varchar)● Objective(varchar)● Status(varchar)
+4.Staff● Staff_ID(number)● Name(varchar)● Role(varchar)
+5.Spacecraft● Spacecraft_ID(number)● Name(varchar)● Launch_Date(DateTime)● Type(varchar)use
+6.CelestialBody● Celestial_ID(number)● Name(varchar)● Distance(number)● Description(varchar)
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………2
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+2.1Conceptual DatabaseDesign(ER-DIAGRAM):
+ERdiagramshelptoexplainthelogicalstructureofdatabases.ERdiagramsarecreatedbasedonthreebasicconcepts:entities,attributesandrelationships.ThisistheEntityRelationshipDiagramforourproject.
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………3
+
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+2.1.1RelationandCardinality:
+Relationshipisnothingbutanassociationamongtwoormoreentities.Entitiestakepartinrelationships.Wecanoftenidentifyrelationshipswithverbsorverbphrases.Cardinalitydefinesthenumericalattributesoftherelationshipbetweentwoentitiesorentitysets.Thesearemostusefulindescribingbinaryrelationsets.
+Differenttypesofcardinalrelationshipsare:
+•One-to-OneRelationships(1:1)OneentityfromentitysetXcanbeassociatedwithatmostoneentityofentitysetYandviceversa.
+•One-to-ManyRelationships(1:M)OneentityfromentitysetXcanbeassociatedwithmultipleentitiesofentitysetY,butanentityfromentitysetYcanbeassociatedwithatleastoneentity.
+•ManytoOneRelationships(M:1)MorethanoneentityfromentitysetXcanbeassociatedwithatmostoneentityofentitysetY. However, anentityfromentitysetYmayormaynotbeassociatedwithmorethanoneentityfromentitysetX.
+•Many-to-ManyRelationships(M:N)OneentityfromXcanbeassociatedwithmorethanoneentityfromYandviceversa.
+1. TheentitiesMissionandAgencyareconnectedinmanytoonerelationshipcalledConductby.Bothhavetotalparticipation.
+2. TheentitiesMissionandStaffareconnectedinmanytomanyrelationshipcalledPartakeby.Bothhavetotalparticipation.
+3. TheentitiesMissionandSpacecraftareconnectedinonetomanyrelationcalledConductby.MissionhaspartialparticipationandSpacecrafthastotalparticipation.
+4. TheentitiesSpacecraftandCelestialbodyareconnectedinmanytoonerelationcalledObserves.Bothhavetotalparticipation.
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………4
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+2.2Logical DatabaseDesign(ERMAPPING):
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………5
+
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+2.3Normalization(Upto3NF):
+FirstNormalForm(1NF):
+ForatabletobeintheFirstNormalForm,itshouldfollowthefollowing4rules:1.Itshouldonlyhavesingle(atomic)valuedattributes/columns.2.Valuesstoredinacolumnshouldbeofthesamedomain3.Allthecolumnsinatableshouldhaveuniquenames.4.Andtheorderinwhichdataisstored,doesnotmatter.
+1.User● User_ID(number)● Email(varchar)● Name(varchar)● Password(varchar)
+2.Agency● Agency_ID(number)● Name(varchar)
+3.Mission● Mission_ID(number)● Name(varchar)● Objective(varchar)● Status(varchar)
+4.Staff● Staff_ID(number)● Name(varchar)● Role(varchar)
+5.Spacecraft● Spacecraft_ID(number)● Name(varchar)● Launch_Date(DateTime)● Type(varchar)
+6.CelestialBody● Celestial_ID(number)● Name(varchar)● Distance(number)● Description(varchar)______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………6
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+SecondNormalForm(2NF):
+ForatabletobeintheSecondNormalForm:1.ItshouldbeintheFirstNormalform.2.And,itshouldnothavePartialDependency.
+Mission● Mission_ID(number)● Name(varchar)● Objective(varchar)● Status(varchar)● Agency_ID(number)
+Decomposing:
+Mission1● Mission_ID(number)● Mission_name(varchar)● Objective(varchar)● Status(varchar)Mission2● Agency_ID(number)● Mission_name(varchar)● Objective(varchar)● Status(varchar)_______________________________________________________________________
+Spacecraft● Spacecraft_ID(number)● Launch_Date(DateTime)● Type(varchar)● Mission_ID(number)● Object_ID(number)
+Decomposing:
+Spacecraft1● Spacecraft_ID(number)● Launch_Date(DateTime)● Type(varchar)● Mission_ID(number)
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………7
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+Spacecraft2● Mission_ID(number)● Launch_Date(DateTime)● Type(varchar)● Object_ID(number)
+Spacecraft3● Object_ID(number)● Launch_Date(DateTime)● Type(varchar)● Mission_ID(number)
+_______________________________________________________________________
+ThirdNormalForm(3NF):AtableissaidtobeintheThirdNormalFormwhen:1.ItisintheSecondNormalform.2.And,itdoesn'thaveTransitiveDependencyAlltherelationsarein3rdnormalform.
+_____________________________________________________________
+2.4Tool usedtomakeDatabase:
+SQLAlchemyisapopularSQLtoolkitandObject-RelationalMapping(ORM)libraryforPython.Itprovidesasetofhigh-levelAPIsforinteractingwithrelationaldatabases,allowingdeveloperstouseSQLinPythoninamorePythonicway.
+2.4.1SQLAlchemyservestwomainfunctions:
+SQLToolkit:ProvidesasetoftoolsforexecutingrawSQLqueriesandmanagingdatabaseconnections.Object-RelationalMapping(ORM):MapsPythonclassestodatabasetables,allowingyoutointeractwithyourdatabaseusingPythonobjectsratherthanwritingrawSQLqueries.
+2.4.2KeyFeatures:
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………8
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………DeclarativeSyntax:AllowsyoutodefinedatabaseschemasusingPythonclassesandmetadata.ThisispartoftheORMlayerandisoftensimplerandmoreintuitivethantraditionalSQLschemadefinitions.
+AutomaticSchemaGeneration:SQLAlchemycan automaticallygenerateandsynchronizethedatabaseschemabasedonyourPythonclassdefinitions.
+FlexibleQuerying:YoucanuseSQLAlchemy’sORMorcoreSQLexpressionlanguagetoconstructcomplexqueries.
+TransactionManagement:SQLAlchemyprovidesrobusttransactionmanagement,whichensuresdataintegrityandconsistency.
+Compatibility:Supportsawiderangeofrelationaldatabases,includingPostgreSQL,MySQL,SQLite,Oracle,andmore.
+2.4.3CreatingDatabase:
+fromflaskimportFlaskfromflask_sqlalchemyimportSQLAlchemydb=SQLAlchemy()DB_NAME="database.db"
+defcreate_app():app=Flask(__name__)app.config['SECRET_KEY']='abcd'app.config['SQLALCHEMY_DATABASE_URI']='sqlite:///database.db'db.init_app(app)
+2.4.4CreatingtableusingSQLAlchemy:
+from.importdbfromflask_loginimportUserMixinfromsqlalchemyimportColumn,Integer,ForeignKeyfromsqlalchemy.ormimportrelationship
+classUser(db.Model,UserMixin):id=db.Column(db.Integer,primary_key=True)email=db.Column(db.String(150),unique=True)password=db.Column(db.String(150))first_name=db.Column(db.String(150))
+classAgency(db.Model):id=db.Column(db.Integer,primary_key=True)name=db.Column(db.String(80),unique=True,nullable=False)
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………9
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+classMission(db.Model):id=db.Column(db.Integer,primary_key=True)name=db.Column(db.String(80),nullable=False)agency_id=db.Column(db.Integer,db.ForeignKey('agency.id'),nullable=False)agency=db.relationship('Agency',backref=db.backref('missions',lazy=True))status=db.Column(db.String(80),nullable=False)objective=db.Column(db.String(100),nullable=False)partakes=relationship('Partake',back_populates='mission')
+classSpacecraft(db.Model):id=db.Column(db.Integer,primary_key=True)mission_id=db.Column(db.Integer,db.ForeignKey('mission.id'),unique=True,nullable=False)mission=db.relationship('Mission',backref=db.backref('spacecrafts',lazy=True))type=db.Column(db.String(100),nullable=False)name=db.Column(db.String(100),nullable=False)
+launch_date=db.Column(db.Date,nullable=True)celestial_body_id=db.Column(db.Integer,db.ForeignKey('celestial_body.id'),nullable=True)celestial_body=db.relationship('CelestialBody',backref=db.backref('spacecrafts',lazy=True))
+classCelestialBody(db.Model):id=db.Column(db.Integer,primary_key=True,autoincrement=True)name=db.Column(db.String(255),nullable=False,unique=True)detailed_description=db.Column(db.Text,nullable=False)wikipedia_link=db.Column(db.String(255),nullable=False)celestial_distance=db.Column(db.Float,nullable=True)
+classStaff(db.Model):id=db.Column(db.Integer,primary_key=True,autoincrement=True)name=db.Column(db.String(255),nullable=False,unique=True)role=db.Column(db.String(255),nullable=False)partakes=relationship('Partake',back_populates='staff')
+classPartake(db.Model):mission_id=Column(Integer,ForeignKey('mission.id',ondelete='CASCADE'),primary_key=True)staff_id=Column(Integer,ForeignKey('staff.id',ondelete='CASCADE'),primary_key=True)
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………10
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………mission=relationship('Mission',back_populates='partakes')staff=relationship('Staff',back_populates='partakes')
+//RowsarefilledusingSQLorPython.
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………11
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+3.1Screenlayout DesignforWebPages, forms:
+base.html
+<!DOCTYPEhtml><html><head><metacharset="utf-8"/><metaname="viewport"content="width=device-width,initial-scale=1"/><linkhref="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"rel="stylesheet"><linkrel="stylesheet"href="{{url_for('static',filename='style.css')}}"><title>{%blocktitle%}Home{%endblock%}</title></head><body>{%ifuser.is_authenticated%}{%blockhome%}{%endblock%}{%else%}<videoautoplaymutedloopid="video-bg"><sourcetype="video/webm"></video><nav><divclass="initial"><divclass="choice"><aid="login"href="/login">Login</a><aid="signUp"href="/sign-up">SignUp</a></div>{%blockcontent%}{%endblock%}</div></nav><divclass="alert_message">{%withmessages=get_flashed_messages(with_categories=true)%}{%ifmessages%}{%forcategory,messageinmessages%}<divclass="alert"role="alert">{{message}}</div>{%endfor%}{%endif%}{%endwith%}</div>{%endif%}
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………12
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………<scripttype="text/javascript"src="{{url_for('static',filename='script.js')}}"></script></body></html>_______________________________________________________________________
+login.html
+{%extends"base.html"%}{%blocktitle%}Login{%endblock%}{%blockcontent%}<formmethod="POST"><h3class="message"></h3><h3class="message">Logintocontinue.</h3><divclass="form-group"><labelfor="email">EmailAddress</label><inputtype="email"class="form-control"id="email"name="email"placeholder="Enteremail"/></div><divclass="form-group"><labelfor="password">Password</label><inputtype="password"class="form-control"id="password"name="password"placeholder="Enterpassword"/></div><br/><buttontype="submit"class="submit_button">Login</button></form>{%endblock%}
+_______________________________________________________________________
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………13
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………sign_up.html
+{%extends"base.html"%}{%blocktitle%}SignUp{%endblock%}{%blockcontent%}<formmethod="POST"><h3class="message">Readytoexplorespace?<br></h3><divclass="form-group"><labelfor="email">EmailAddress</label><inputtype="email"class="form-control"id="email"name="email"placeholder="Enteremail"/></div><divclass="form-group"><labelfor="firstName">FirstName</label><inputtype="text"class="form-control"id="firstName"name="firstName"placeholder="Enterfirstname"/></div><divclass="form-group"><labelfor="password1">Password</label><inputtype="password"class="form-control"id="password1"name="password1"placeholder="Enterpassword"/></div><divclass="form-group"><labelfor="password2">ConfirmPassword</label><inputtype="password"class="form-control"id="password2"name="password2"placeholder="Confirmpassword"/></div><br/><buttontype="submit"class="submit_button">Submit</button></form>{%endblock%}
+_______________________________________________________________________
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………14
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+mission_detail.html
+<!DOCTYPEhtml><htmllang="en"><head><metacharset="UTF-8"><metaname="viewport"content="width=device-width,initial-scale=1.0"><title>MissionDetails</title><linkhref="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"rel="stylesheet"><linkrel="stylesheet"href="{{url_for('static',filename='style.css')}}"><style>.container{margin-top:20px;}.mission-card{border:1pxsolid#ddd;padding:15px;border-radius:5px;background-color:rgba(145,163,176,0.8);}</style></head><body><!--<imageid="image-bg"src="{{url_for('static',filename='images/mission/bg.jpg')}}"style="opacity:0.5;">--><divclass="stick"><navclass="navbarnavbar-expand-lgnavbar-darkbg-dark"style="height:50px;padding:0px;"><aclass="nav-itemnav-link"id="home"href="/"style="color:white;">Home</a><aclass="nav-itemnav-link"id="home"href="/missions"style="color:white;">Missions</a><aclass="nav-itemnav-link"id="logout"href="/logout"style="color:white;">Log-out</a><inputtype="text"id="search"placeholder="Search..."onkeyup="performSearch()"/></nav><divid="results"></div></div>
+<divclass="container"><divclass="cardmission-card"><divclass="card-body"style="letter-spacing:7px;">
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………15
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………<h2class="card-title"style="font-size:25px;">MissionInformation</h2><pclass="card-text"><strong>MissionName:</strong>{{missions.name}}</p><pclass="card-text"><strong>Status:</strong>{{missions.status}}</p><pclass="card-text"><strong>Agency:</strong><spanstyle="cursor:pointer;color:crimson;"onclick="sendData('{{missions.agency.id}}')">{{missions.agency.name}}</span></p><pclass="card-text"><strong>Objective:</strong>{{missions.objective}}</p></div>
+</div><br>{%ifspacecraft%}<divclass="cardmission-card"><divclass="card-body"style="letter-spacing:7px;"><h2class="card-title"style="font-size:25px;">SpacecraftInformation</h2><pclass="card-text"><strong>SpacecraftName:</strong>{{spacecraft.name}}</p><pclass="card-text"><strong>Type:</strong>{{spacecraft.type}}</p><pclass="card-text"><strong>LaunchDate:</strong>{{spacecraft.launch_date}}</p></div>
+</div><br>{%endif%}
+{%ifcelestial%}<divclass="cardmission-card"><divclass="card-body"style="letter-spacing:7px;"><h2class="card-title"style="font-size:25px;">ObservingCelestialInformation</h2><pclass="card-text"><strong>CelestialName:</strong><spanonclick="sendcelestial('{{celestial.name}}')"style="cursor:pointer;color:crimson;">{{celestial.name}}</span></p>{%ifcelestial.celestial_distance%}<pclass="card-text"><strong>Distance:</strong>{{celestial.celestial_distance}}</p>{%endif%}<pclass="card-text"><strong>Description:</strong>{{celestial.detailed_description}}</p><aclass="card-text"href="{{celestial.wikipedia_link}}">Moreinfo.</a>
+</div></div><br>{%endif%}
+<divclass="cardmission-card">
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………16
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………<divclass="card-body"style="letter-spacing:7px;"><h2class="card-title"style="font-size:25px;">MissionStaff</h2><tableid="myTable"class="table"><thead><tr><th>StaffID</th><th>Name</th><th>Role</th></tr></thead><tbody>{%foriteminstaff %}<tr><td>{{item.id}}</td><tdstyle="cursor:pointer;color:crimson;"onclick="sendstaff('{{item.id}}')">{{item.name}}</td><td>{{item.role}}</td></tr>{%else%}<tr><tdcolspan="3">Noitemsfound</td></tr>{%endfor%}</tbody></table></div></div><br></div><scripttype="text/javascript"src="{{url_for('static',filename='script.js')}}"></script></body></html>
+_______________________________________________________________________
+missions.html
+<head><metacharset="utf-8"/><metaname="viewport"content="width=device-width,initial-scale=1"/><linkhref="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"rel="stylesheet">
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………17
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………<linkrel="stylesheet"href="{{url_for('static',filename='style.css')}}"><title>Missions</title>
+</head><body><imageid="image-bg"src="{{url_for('static',filename='images/bg.jpg')}}"><divclass="stick"><navclass="navbarnavbar-expand-lgnavbar-darkbg-dark"style="height:50px;padding:0px;""><aclass="nav-itemnav-link"id="home"href="/"style="color:white;">Home</a><aclass="nav-itemnav-link"id="home"href="/missions"style="color:white;">Missions</a><aclass="nav-itemnav-link"id="logout"href="/logout"style="color:white;">Log-out</a><inputtype="text"id="search"placeholder="Search..."onkeyup="performSearch()"/></nav><divid="results"></div></div>
+<divclass="containermt-5"><h1>Missions</h1><tableid="myTable"class="table"><thead><tr><th>MissionID</th><th>MissionName</th><th>Status</th></tr></thead><tbody>{%foriteminmissions%}<tr><td>{{item.id}}</td><tdstyle="cursor:pointer;color:crimson;"onclick="sendmission('{{item.name}}')">{{item.name}}</td><td>{{item.status}}</td></tr>{%else%}<tr><tdcolspan="3">Noitemsfound</td></tr>{%endfor%}</tbody></table>
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………18
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………</div><scripttype="text/javascript"src="{{url_for('static',filename='script.js')}}"></script></body>_______________________________________________________________________
+3.2Connectivity(BackendandFront end)
+Pythonisa high-level,interpretedprogramminglanguagecelebratedforitssimplicityandreadability.Itemploysaclearandstraightforwardsyntaxthatemphasizescodereadability,usingindentationtodefinecodeblocksratherthanbracesorkeywords.ThisdesignchoicemakesPythonparticularlyaccessibletobeginnerswhileremainingpowerfulforexperienceddevelopers.Asaninterpretedlanguage,Pythonexecutescodelinebylineatruntime,whichfacilitatesdebuggingandrapiddevelopment.Itsdynamictypingsystemmeansvariablesarenotboundtospecificdatatypes,makingitflexibleandeasytouse.Pythonsupportsawidearrayofapplications,fromwebdevelopmentanddataanalysistoartificialintelligenceandscientificresearch.Itcomeswitharichstandardlibraryandavastecosystemofthird-partylibrariesandframeworks,suchasDjango,Flask,Pandas,andTensorFlow, thatextendits capabilities.Python'scross-platformnatureensuresitrunsonvariousoperatingsystems,includingWindows,macOS,andLinux,furtherenhancingitsversatility.
+Modulesusedfrompythonare:
+FlaskisalightweightandflexiblewebframeworkforPython,designedtofacilitatetherapiddevelopmentofwebapplicationswithminimaloverhead.
+Flask-SQLAlchemyisanextensionforFlaskthatintegratesSQLAlchemy,apowerfulSQLtoolkitandObject-RelationalMapper(ORM)forPython.ThisextensionsimplifiesdatabaseinteractionsinFlaskapplicationsbyofferingahigh-levelAPItomanagerelationaldatabasesefficiently.
+Flask-LoginisanextensionforFlaskthatprovidesrobusttoolsforusersessionmanagementandauthentication.Itstreamlinestheimplementationoflogin,logout,andsessionmanagementfunctionalitiesinFlaskapplications,makingiteasiertohandleusersessionssecurelyandeffectively
+SQLAlchemyisacomprehensiveSQLtoolkitandObject-RelationalMapper(ORM)forPython.Itprovidesahigh-levelAPItointeractwithrelationaldatabases,allowingforefficientdatabaseschemamanagement,complexqueryconstruction,andtransactionhandling.SQLAlchemy'sORMcapabilitiesenabledeveloperstoworkwithdatabasetablesasPythonclasses,streamliningdatamanipulationandaccesswhilesupportingadvancedfeatureslikeschemamigrationsandrelationshipmanagement..
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………19
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………20
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+4.1UsingPython
+views.py
+fromflaskimportBlueprint,render_template,request,redirect,Flask,jsonify,url_forfromflask_loginimportlogin_required,current_userfrom.modelsimportAgency,Mission,Spacecraft,CelestialBody,Staff,Partakefromsqlalchemyimporttextviews=BlueprinSpacecraft2● Spacecraft_ID(number)● Launch_Date(DateTime)● Type(varchar)Object_ID(number)t('views',__name__)category=0mission=''celestial=''@views.route('/',methods=['GET','POST'])@login_requireddefhome():returnrender_template("home.html",user=current_user)
+@views.route('/missions',methods=['GET','POST'])defmissions():globalcategorycategory=request.form.get('number',type=int)ifcategory:missions=Mission.query.filter_by(agency_id=category).all()else:missions=Mission.query.all()category=0returnrender_template('missions.html',missions=missions)
+@views.route('/mission_detail',methods=['GET','POST'])defmission_detail():globalmissioncelestial=''staff_id=[]staff=[]mission=request.form.get('mission')missions=Mission.query.filter_by(name=mission).first()#Filteritemsbasedoncategory_id
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………21
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………spacecraft=Spacecraft.query.filter_by(mission_id=missions.id).first()ifspacecraft:celestial=CelestialBody.query.filter_by(id=spacecraft.celestial_body_id).first()staff_id=Partake.query.filter_by(mission_id=missions.id).all()forainstaff_id:staff.append(Staff.query.filter_by(id=a.staff_id).first())
+returnrender_template('mission_detail.html',missions=missions,spacecraft=spacecraft,celestial=celestial,staff=staff)
+@views.route('/celestial_mission',methods=['GET','POST'])defcelestial_mission():globalcelestialcelestial=request.form.get('celestial')celestials=CelestialBody.query.filter_by(name=celestial).first()spacecraft=Spacecraft.query.filter_by(celestial_body_id=celestials.id).all()missions=[]forainspacecraft:missions.append(Mission.query.filter_by(id=a.mission_id).first())returnrender_template('missions.html',missions=missions)
+@views.route('/staff_mission',methods=['GET','POST'])
+defstaff_mission():staff=''missions=[]staff=request.form.get('staff')mission_id=Partake.query.filter_by(staff_id=staff).all()forainmission_id:missions.append(Mission.query.filter_by(id=a.mission_id).first())returnrender_template('missions.html',missions=missions)
+from.importdb
+@views.route('/search')defsearch():mission_list=[]missions=Mission.query.all()forainmissions:mission_list.append(a.name)query=request.args.get('query')results=[]ifquery:results=[itemforiteminmission_listifquery.lower()initem.lower()]
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………22
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………returnjsonify(results=results)
+@views.route('/add',methods=['GET','POST'])defadd():ifrequest.method=='POST':mission_name=request.form.get('name')agency_name=request.form.get('agency')agency_name=agency_name.upper()status=request.form.get('status')objective=request.form.get('objective')mission=Mission.query.filter_by(name=mission_name).first()agency=Agency.query.filter_by(name=agency_name).first()ifmission:returnrender_template('add.html')ifagency:new_mission=Mission(name=mission_name,agency_id=agency.id,status=status,objective=objective)db.session.add(new_mission)db.session.commit()returnredirect(url_for('views.home'))returnrender_template('add.html')
+_______________________________________________________________________
+auth,py
+fromflaskimportBlueprint,render_template,request,flash,redirect,url_forfrom.modelsimportUserfrom.importdbfromflask_loginimportlogin_user,login_required,logout_user,current_user
+auth=Blueprint('auth',__name__)
+@auth.route('/login',methods=['GET','POST'])deflogin():ifrequest.method=='POST':email=request.form.get('email')password=request.form.get('password')
+user=User.query.filter_by(email=email).first()ifuser:ifuser.password==password:login_user(user,remember=True)
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………23
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………returnredirect(url_for('views.home'))else:flash('Incorrectpassword,tryagain.',category='error')else:flash('Emaildoesnotexist.',category='error')
+returnrender_template("login.html",user=current_user)
+@auth.route('/logout')@login_requireddeflogout():logout_user()returnredirect(url_for('auth.login'))
+@auth.route('/sign-up',methods=['GET','POST'])defsign_up():ifrequest.method=='POST':email=request.form.get('email')first_name=request.form.get('firstName')password1=request.form.get('password1')password2=request.form.get('password2')
+user=User.query.filter_by(email=email).first()ifuser:flash('Emailalreadyexists.',category='error')eliflen(email)<1:flash('Invalide-mail',category='error')eliflen(first_name)<1:flash('Firstnamemustbeatleastonecharacter',category='error')elifpassword1!=password2:flash('Passwordsdon\'tmatch.',category='error')eliflen(password1)<1:flash('Passwordmustbeatleastonecharacter.',category='error')else:new_user=User(email=email,first_name=first_name,password=password1)db.session.add(new_user)db.session.commit()login_user(new_user,remember=True)returnredirect(url_for('views.home'))
+returnrender_template("sign_up.html",user=current_user)
+_______________________________________________________________________
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………24
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………25
+
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………26
+
+===PAGE===
+SpaceAgencyDatabase……………………………………………………………….……………
+Inconclusion,theestablishmentofaspaceagencydatabaseservesasacriticalresourceformanagingthevastarrayofinformationrelatedtospacemissions,research,andtechnologydevelopment.Suchadatabasenotonlycentralizesdatabutalsoenhancescollaborationamongvariousstakeholders,includingscientists,engineers,policymakers,andthepublic.Thekeycomponentsofthisdatabaseincludemissionprofiles,spacecraftspecifications,launchschedules,researchfindings,andtelemetrydata.Byorganizingthisinformationsystematically,thedatabasefacilitateseasyaccessandretrieval,whichisessentialforongoingprojectsandfutureendeavorsinspaceexploration.Moreover,theintegrationofadvanceddataanalyticsandmachinelearningalgorithmscanenhancethedatabase'sfunctionality.Thesetechnologiescanassistinpredictivemodeling,anomalydetection,andoptimizationofmissionparameters,therebyimprovingtheoverallefficiencyandsuccessratesofspacemissions.Furthermore,thedatabasecanserveasaplatformforpublicengagementandeducation,allowingenthusiastsandstudentstoexplorespace-relateddata,fosteringagreaterinterestinspacescienceandtechnology.Bymakingsuchinformationaccessible,thedatabasecaninspirethenextgenerationofscientistsand engineers.Ultimately, the developmentand maintenanceof acomprehensivespaceagencydatabasenotonlysupporttheoperationalneedsofspacemissionsbutalsocontributetotheadvancementofhumanity'sunderstandingoftheuniverse.Bypromotingtransparencyandcollaboration,itcanhelpuniteeffortsacrossnationsandorganizations,pavingthewayforgroundbreakingdiscoveriesandinnovationsinthefieldofspaceexploration.
+______________________________________________________________________________
+DepartmentofCS&E,BIT2023-24……………………………………………………………27

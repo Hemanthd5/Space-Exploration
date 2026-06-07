@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero text-white" style="position:relative;overflow:hidden;padding:80px 0;">
+	<div class="container">
+		<div class="row align-items-center">
+			<div class="col-md-7" data-aos="fade-up">
+				<h1 class="display-4">Explore Missions. Discover Space.</h1>
+        <p class="lead">A curated database of space missions, spacecraft, and celestial observations from leading space agencies worldwide.</p>
+        <p><a href="/missions" class="btn btn-primary btn-lg">Browse Missions</a> <a href="/dashboard" class="btn btn-outline-light btn-lg">View Dashboard</a></p>
+      </div>
+      <div class="col-md-5" data-aos="zoom-in">
+        <div class="card bg-dark text-white shadow-lg">
+          <div class="card-body">
+            <h5 class="card-title">Featured Mission</h5>
+            <p class="card-text">Apollo 11 — First crewed Moon landing</p>
+            <a href="/missions" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stars"></div>
+</section>
+
+<section class="container my-5">
+  <h2 data-aos="fade-up">Database Overview</h2>
+  <div class="row">
+    <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+      <div class="card stat-card">
+        <h3>{{ missions }}</h3>
+        <p>Active Missions</p>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+      <div class="card stat-card">
+        <h3>{{ agencies }}</h3>
+        <p>Space Agencies</p>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+      <div class="card stat-card">
+        <h3>{{ spacecraft }}</h3>
+        <p>Spacecraft</p>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+      <div class="card stat-card">
+        <h3>{{ celestial }}</h3>
+        <p>Celestial Bodies</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container my-5" data-aos="fade-up">
+  <h2>Getting Started</h2>
+  <div class="row">
+    <div class="col-md-4 mb-3" data-aos="fade-right">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fas fa-rocket"></i> Explore Missions</h5>
+          <p class="card-text">View all recorded space missions with detailed information about objectives, status, and involved staff.</p>
+          <a href="/missions" class="btn btn-primary btn-sm">View Missions</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3" data-aos="fade-up">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fas fa-star"></i> Celestial Explorer</h5>
+          <p class="card-text">Discover celestial bodies observed by our spacecraft, with distances and detailed descriptions.</p>
+          <a href="/celestial" class="btn btn-primary btn-sm">Explore Bodies</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3" data-aos="fade-left">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fas fa-chart-bar"></i> Dashboard</h5>
+          <p class="card-text">View comprehensive statistics and analytics about all missions and space activities.</p>
+          <a href="/dashboard" class="btn btn-primary btn-sm">View Stats</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Space Agency Database. Advancing space exploration through data.</p>
+  </div>
+</footer>

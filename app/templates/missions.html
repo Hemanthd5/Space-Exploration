@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Missions{% endblock %}
+{% block content %}
+<h1>Missions</h1>
+<div class="row">
+  {% for item in missions %}
+    <div class="col-md-4 mb-4" data-aos="fade-up">
+      <div class="card mission-card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ item.name }}</h5>
+          <p class="card-text">Status: <strong>{{ item.status }}</strong></p>
+          <form method="POST" action="/mission_detail">
+            <input type="hidden" name="mission" value="{{ item.name }}" />
+            <button class="btn btn-primary">View</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="col-12"><p>No items found</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

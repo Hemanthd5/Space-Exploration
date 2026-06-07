@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<section class="container my-5">
+  <h1 data-aos="fade-up">Mission Control Dashboard</h1>
+  <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Real-time statistics and analytics</p>
+</section>
+
+<section class="container mb-5">
+  <div class="row">
+    <div class="col-md-3 col-sm-6 mb-4" data-aos="zoom-in">
+      <div class="card stat-card border-primary">
+        <div class="card-body">
+          <h3>{{ missions }}</h3>
+          <p>Total Missions</p>
+          <small class="text-muted">All recorded missions</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-4" data-aos="zoom-in" data-aos-delay="100">
+      <div class="card stat-card border-success">
+        <div class="card-body">
+          <h3 style="color:#2ecc71;">{{ completed }}</h3>
+          <p>Completed</p>
+          <small class="text-muted">Successful missions</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-4" data-aos="zoom-in" data-aos-delay="200">
+      <div class="card stat-card border-warning">
+        <div class="card-body">
+          <h3 style="color:#f39c12;">{{ planned }}</h3>
+          <p>Planned</p>
+          <small class="text-muted">Future missions</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-4" data-aos="zoom-in" data-aos-delay="300">
+      <div class="card stat-card border-info">
+        <div class="card-body">
+          <h3 style="color:#0096d6;">{{ ongoing }}</h3>
+          <p>Ongoing</p>
+          <small class="text-muted">Active missions</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container mb-5">
+  <div class="row">
+    <div class="col-md-6 mb-4" data-aos="fade-up">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">Space Infrastructure</h4>
+          <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between">
+              <span>Agencies</span>
+              <strong>{{ agencies }}</strong>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span>Spacecraft</span>
+              <strong>{{ spacecraft }}</strong>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span>Celestial Bodies</span>
+              <strong>{{ celestial }}</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">Quick Links</h4>
+          <div class="list-group">
+            <a href="/missions" class="list-group-item list-group-item-action">
+              <i class="fas fa-rocket"></i> All Missions
+            </a>
+            <a href="/celestial" class="list-group-item list-group-item-action">
+              <i class="fas fa-star"></i> Explore Celestial Bodies
+            </a>
+            <a href="/add" class="list-group-item list-group-item-action">
+              <i class="fas fa-plus"></i> Add New Mission
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Space Agency Database. Advancing space exploration through data.</p>
+  </div>
+</footer>
+
+{% endblock %}
