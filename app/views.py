@@ -1,7 +1,8 @@
-from flask import Blueprint, render_template, request, redirect, url_for, jsonify
+from flask import Blueprint, render_template, request, redirect, url_for, jsonify, flash
 from .models import Agency, Mission, Spacecraft, CelestialBody, Staff, Partake
 from . import db
 from sqlalchemy import func
+from flask_login import login_required, current_user
 
 views = Blueprint('views', __name__)
 
@@ -44,8 +45,12 @@ def celestial_detail(cid):
 
 @views.route('/missions', methods=['GET', 'POST'])
 def missions():
+    # allow filtering by agency (form) or by status (query string)
     category = request.form.get('number', type=int)
-    if category:
+    status = request.args.get('status')
+    if status:
+        missions = Mission.query.filter_by(status=status).all()
+    elif category:
         missions = Mission.query.filter_by(agency_id=category).all()
     else:
         missions = Mission.query.all()
@@ -79,6 +84,11 @@ def search():
 
 @views.route('/add', methods=['GET', 'POST'])
 def add():
+    # only admin users can add missions
+    if not current_user.is_authenticated or getattr(current_user, 'role', '') != 'admin':
+        flash('Only administrators can add missions.', category='error')
+        return redirect(url_for('views.home'))
+
     if request.method == 'POST':
         mission_name = request.form.get('name')
         agency_name = request.form.get('agency')
@@ -92,5 +102,21 @@ def add():
         new_mission = Mission(name=mission_name, agency_id=agency.id, status=status, objective=objective)
         db.session.add(new_mission)
         db.session.commit()
-        return redirect(url_for('views.home'))
+        flash('Mission added.', category='info')
+        return redirect(url_for('views.missions'))
     return render_template('add.html')
+
+
+@views.route('/about')
+def about():
+    # list scientists (staff with role containing 'Scientist' or 'Researcher')
+    scientists = Staff.query.filter(Staff.role.ilike('%scient%') | Staff.role.ilike('%research%')).all()
+    return render_template('about.html', scientists=scientists)
+
+
+@views.route('/staff/<int:sid>')
+def staff_detail(sid):
+    s = Staff.query.get(sid)
+    if not s:
+        return jsonify({'error': 'not found'}), 404
+    return jsonify({'id': s.id, 'name': s.name, 'role': s.role, 'bio': s.bio or ''})

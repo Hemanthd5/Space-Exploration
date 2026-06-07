@@ -7,6 +7,7 @@ class User(db.Model, UserMixin):
     email = db.Column(db.String(150), unique=True, nullable=False)
     password = db.Column(db.String(150), nullable=False)
     first_name = db.Column(db.String(150), nullable=False)
+    role = db.Column(db.String(50), nullable=False, default='user')
 
 
 class Agency(db.Model):
@@ -46,6 +47,7 @@ class Staff(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(255), nullable=False)
+    bio = db.Column(db.Text, nullable=True)
     partakes = db.relationship('Partake', back_populates='staff')
 
 

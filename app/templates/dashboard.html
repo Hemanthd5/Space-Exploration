@@ -10,6 +10,7 @@
 <section class="container mb-5">
   <div class="row">
     <div class="col-md-3 col-sm-6 mb-4" data-aos="zoom-in">
+      <a href="/missions" class="text-decoration-none">
       <div class="card stat-card border-primary">
         <div class="card-body">
           <h3>{{ missions }}</h3>
@@ -17,8 +18,10 @@
           <small class="text-muted">All recorded missions</small>
         </div>
       </div>
+      </a>
     </div>
     <div class="col-md-3 col-sm-6 mb-4" data-aos="zoom-in" data-aos-delay="100">
+      <a href="/missions?status=Completed" class="text-decoration-none">
       <div class="card stat-card border-success">
         <div class="card-body">
           <h3 style="color:#2ecc71;">{{ completed }}</h3>
@@ -26,8 +29,10 @@
           <small class="text-muted">Successful missions</small>
         </div>
       </div>
+      </a>
     </div>
     <div class="col-md-3 col-sm-6 mb-4" data-aos="zoom-in" data-aos-delay="200">
+      <a href="/missions?status=Planned" class="text-decoration-none">
       <div class="card stat-card border-warning">
         <div class="card-body">
           <h3 style="color:#f39c12;">{{ planned }}</h3>
@@ -35,8 +40,10 @@
           <small class="text-muted">Future missions</small>
         </div>
       </div>
+      </a>
     </div>
     <div class="col-md-3 col-sm-6 mb-4" data-aos="zoom-in" data-aos-delay="300">
+      <a href="/missions?status=Ongoing" class="text-decoration-none">
       <div class="card stat-card border-info">
         <div class="card-body">
           <h3 style="color:#0096d6;">{{ ongoing }}</h3>
@@ -44,6 +51,7 @@
           <small class="text-muted">Active missions</small>
         </div>
       </div>
+      </a>
     </div>
   </div>
 </section>

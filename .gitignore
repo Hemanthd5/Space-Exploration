@@ -6,3 +6,9 @@ __pycache__/
 database.db
 instance/
 .env
+extracted_pdf.txt
+*.egg-info/
+dist/
+build/
+/.pytest_cache/
+node_modules/

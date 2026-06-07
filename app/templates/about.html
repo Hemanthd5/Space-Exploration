@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}About - Scientists{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h2 data-aos="fade-up">Scientists & Notable Figures</h2>
+  <div class="row mt-4">
+    {% for s in scientists %}
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ loop.index * 50 }}">
+      <div class="card mb-3 p-3">
+        <h5 class="mb-1">{{ s.name }}</h5>
+        <small class="text-muted">{{ s.role }}</small>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
